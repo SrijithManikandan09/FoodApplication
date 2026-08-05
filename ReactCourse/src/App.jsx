@@ -1,68 +1,83 @@
 import Header from "./components/Header";
 import Body from "./components/Body";
-import {createBrowserRouter, RouterProvider, Outlet } from "react-router-dom";
+import { createBrowserRouter, RouterProvider, Outlet } from "react-router-dom";
 import Error from "./components/Error";
 import Footer from "./components/Footer";
 import Restromenu from "./components/Restromenu";
-import React , {lazy , Suspense} from "react";
+import React, { lazy, Suspense } from "react";
 import Shimmer from "./components/Shimmer";
-import AboutTiitleShimmer from './components/AboutTiitleShimmer'
+import AboutTiitleShimmer from "./components/AboutTiitleShimmer";
+import Login from "./pages/Login/Login";
+import ProtectedRoute from "./components/ProtectedRoute";
+import ScrollToTop from "./components/ScrollToTop";
 
-// Lazy Loading
-const Grocery = lazy(()=> import("./components/Grocery"))
-const AboutUs = lazy(()=>import("./components/About"))
-const Contact = lazy(()=> import("./components/Contact"))
+const Grocery = lazy(() => import("./components/Grocery"));
+const AboutUs = lazy(() => import("./components/About"));
+const Contact = lazy(() => import("./components/Contact"));
 
 const Layout = () => {
   return (
     <>
+      <ScrollToTop />
       <Header />
-      <Outlet /> 
+      <Outlet />
       <Footer />
     </>
   );
 };
+
 const router = createBrowserRouter([
   {
     path: "/",
-    element:<Layout/>,
-    errorElement: <Error />,
+    element: <Login />,
+    errorElement: <Error />
+  },
+  {
+    path: "/app",
+    element: (
+      <ProtectedRoute>
+        <Layout />
+      </ProtectedRoute>
+    ),
     children: [
       {
-        path: "/",
+        path: "home",
         element: <Body />
       },
       {
-        path: "/contact",
-        element: <Suspense fallback={<AboutTiitleShimmer/>}>
-          <Contact />
-        </Suspense>
-      },
-      {
-        path: "/aboutus",
-        element: <Suspense fallback={<AboutTiitleShimmer />}>
-          <AboutUs />
+        path: "contact",
+        element: (
+          <Suspense fallback={<AboutTiitleShimmer />}>
+            <Contact />
           </Suspense>
+        )
       },
       {
-        path: "/restromenu/:resId",
+        path: "aboutus",
+        element: (
+          <Suspense fallback={<AboutTiitleShimmer />}>
+            <AboutUs />
+          </Suspense>
+        )
+      },
+      {
+        path: "restromenu/:resId",
         element: <Restromenu />
       },
       {
-        path: "/grocery",
-        element: <Suspense fallback={<Shimmer />}>
-          <Grocery />
-        </Suspense>
+        path: "grocery",
+        element: (
+          <Suspense fallback={<Shimmer />}>
+            <Grocery />
+          </Suspense>
+        )
       }
     ]
   }
 ]);
+
 function App() {
-  console.log("Srijith")
-  return (
-    <>
-      <RouterProvider router={router} ></RouterProvider>
-    </>
-  );
+  return <RouterProvider router={router} />;
 }
-export default App; 
+
+export default App;

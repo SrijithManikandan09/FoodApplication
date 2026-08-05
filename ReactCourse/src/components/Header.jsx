@@ -1,84 +1,59 @@
-import logo from "../assets/Foodify.png";
-import { useState } from "react";
-import { Link } from "react-router-dom";
+import Logo from "../assets/Foodify.png";
+import { Link as RouterLink, useNavigate } from "react-router-dom";
+import {
+  AppBar,
+  Box,
+  Button,
+  Container,
+  Toolbar,
+  Typography
+} from "@mui/material";
 
 const Header = () => {
-  const [login, setLogin] = useState("Login");
+  const navigate = useNavigate();
 
   return (
-    <div className="flex justify-between items-center px-8 py-4 bg-white shadow-md sticky top-0 z-50">
-      
-      {/* Logo */}
-      <Link to="/">
-        <img
-          src={logo}
-          alt="Foodify Logo"
-          className="w-44 hover:scale-105 transition duration-300"
-        />
-      </Link>
-
-      {/* Nav Items */}
-      <ul className="flex items-center gap-6 text-lg font-medium text-gray-700">
-        
-        <li>
-          <Link
-            to="/"
-            className="hover:text-orange-500 transition"
+    <AppBar position="sticky" color="inherit" elevation={3}>
+      <Container maxWidth="xl">
+        <Toolbar disableGutters sx={{ justifyContent: "space-between" }}>
+          <Box
+            component={RouterLink}
+            to="/app/home"
+            sx={{ display: "flex", alignItems: "center", textDecoration: "none" }}
           >
-            Home
-          </Link>
-        </li>
+            <Box component="img" src={Logo} alt="Foodify Logo" sx={{ width: 150 }} />
+          </Box>
 
-        <li>
-          <Link
-            to="/aboutus"
-            className="hover:text-orange-500 transition"
-          >
-            About Us
-          </Link>
-        </li>
-
-        <li>
-          <Link
-            to="/contact"
-            className="hover:text-orange-500 transition"
-          >
-            Contact Us
-          </Link>
-        </li>
-
-        <li>
-          <Link
-            to="/cart"
-            className="hover:text-orange-500 transition"
-          >
-            Cart
-          </Link>
-        </li>
-
-        <li>
-          <Link
-            to="/grocery"
-            className="hover:text-orange-500 transition"
-          >
-            Grocery
-          </Link>
-        </li>
-
-        {/* Login Button */}
-        <li>
-          <button
-            onClick={() =>
-              setLogin(login === "Login" ? "Logout" : "Login")
-            }
-            className="bg-gradient-to-r from-orange-500 to-red-500 text-white px-4 py-2 rounded-lg hover:scale-105 hover:from-red-500 hover:to-orange-500 transition duration-300 shadow-md"
-          >
-            {login}
-          </button>
-        </li>
-
-      </ul>
-    </div>
+          <Box sx={{ display: "flex", alignItems: "center", gap: 1, flexWrap: "wrap" }}>
+            <Button component={RouterLink} to="/app/home" color="inherit">
+              Home
+            </Button>
+            <Button component={RouterLink} to="/app/aboutus" color="inherit">
+              About Us
+            </Button>
+            <Button component={RouterLink} to="/app/contact" color="inherit">
+              Contact
+            </Button>
+            <Button component={RouterLink} to="/app/cart" color="inherit">
+              Cart
+            </Button>
+            <Button component={RouterLink} to="/app/grocery" color="inherit">
+              Grocery
+            </Button>
+            <Button
+              variant="contained"
+              color="primary"
+              onClick={() => {
+                localStorage.removeItem("isLoggedIn");
+                navigate("/");
+              }}
+            >
+              Logout
+            </Button>
+          </Box>
+        </Toolbar>
+      </Container>
+    </AppBar>
   );
 };
 

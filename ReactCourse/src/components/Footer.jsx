@@ -1,67 +1,61 @@
-import { Link } from "react-router-dom";
+import { Link as RouterLink } from "react-router-dom";
+import { Box, Container, Grid, Link, Typography } from "@mui/material";
 
 const Footer = () => {
   return (
-    <footer className="bg-white border-t mt-16">
-      
-      <div className="max-w-6xl mx-auto px-6 py-10 grid md:grid-cols-3 gap-8">
-        
-        {/* Logo / Description */}
-        <div>
-          <h2 className="text-2xl font-bold text-orange-600 mb-2">
-            Foodify
-          </h2>
-          <p className="text-gray-600">
-            Delivering your favorite food fast & fresh 🍕
-          </p>
-        </div>
+    <Box component="footer" sx={{ bgcolor: "background.paper", mt: 8, borderTop: 1, borderColor: "divider" }}>
+      <Container maxWidth="lg" sx={{ py: 6 }}>
+        <Grid container spacing={4}>
+          <Grid item xs={12} md={4}>
+            <Typography variant="h5" color="primary" fontWeight={700} gutterBottom>
+              Foodify
+            </Typography>
+            <Typography color="text.secondary">
+              Delivering your favorite food fast & fresh 🍕
+            </Typography>
+          </Grid>
 
-        {/* Quick Links */}
-        <div>
-          <h3 className="text-lg font-semibold text-orange-500 mb-3">
-            Quick Links
-          </h3>
-          <ul className="space-y-2 text-gray-600">
-            <li>
-              <Link to="/" className="hover:text-orange-500 transition">
-                Home
-              </Link>
-            </li>
-            <li>
-              <Link to="/aboutus" className="hover:text-orange-500 transition">
-                About Us
-              </Link>
-            </li>
-            <li>
-              <Link to="/contact" className="hover:text-orange-500 transition">
-                Contact Us
-              </Link>
-            </li>
-            <li>
-              <Link to="/cart" className="hover:text-orange-500 transition">
-                Cart
-              </Link>
-            </li>
-          </ul>
-        </div>
+          <Grid item xs={12} md={4}>
+            <Typography variant="subtitle1" color="secondary" fontWeight={700} gutterBottom>
+              Quick Links
+            </Typography>
+            <Box sx={{ display: "grid", gap: 1 }}>
+              {[
+                { label: "Home", to: "/app/home" },
+                { label: "About Us", to: "/app/aboutus" },
+                { label: "Contact Us", to: "/app/contact" },
+                { label: "Cart", to: "/app/cart" },
+                { label: "Grocery", to: "/app/grocery" }
+              ].map((link) => (
+                <Link
+                  component={RouterLink}
+                  to={link.to}
+                  key={link.to}
+                  color="text.primary"
+                  underline="hover"
+                  sx={{ fontWeight: 500 }}
+                >
+                  {link.label}
+                </Link>
+              ))}
+            </Box>
+          </Grid>
 
-        {/* Contact Info */}
-        <div>
-          <h3 className="text-lg font-semibold text-orange-500 mb-3">
-            Contact
-          </h3>
-          <p className="text-gray-600">📧 foodify@gmail.com</p>
-          <p className="text-gray-600">📞 +91 7708123582</p>
-        </div>
-
-      </div>
-
-      {/* Bottom */}
-      <div className="border-t py-4 text-center text-sm text-gray-500">
-        © {new Date().getFullYear()} Foodify. All rights reserved.
-      </div>
-
-    </footer>
+          <Grid item xs={12} md={4}>
+            <Typography variant="subtitle1" color="secondary" fontWeight={700} gutterBottom>
+              Contact
+            </Typography>
+            <Typography color="text.secondary">📧 foodify@gmail.com</Typography>
+            <Typography color="text.secondary">📞 +91 7708123582</Typography>
+          </Grid>
+        </Grid>
+      </Container>
+      <Box sx={{ borderTop: 1, borderColor: "divider", py: 2, textAlign: "center" }}>
+        <Typography variant="caption" color="text.secondary">
+          © {new Date().getFullYear()} Foodify. All rights reserved.
+        </Typography>
+      </Box>
+    </Box>
   );
 };
 

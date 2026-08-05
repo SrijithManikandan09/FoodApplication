@@ -1,37 +1,31 @@
+import { Box, Container, Paper, Skeleton, Stack } from "@mui/material";
+
 const AboutShimmer = () => {
   return (
-    <div className="min-h-screen bg-gradient-to-br from-orange-50 to-red-50 py-12 px-4 animate-pulse">
-      
-      <div className="max-w-4xl mx-auto bg-white rounded-2xl shadow-lg p-8">
-        
-        {/* Title */}
-        <div className="h-10 w-2/3 bg-gray-300 rounded mb-6"></div>
-
-        {/* Paragraph */}
-        <div className="space-y-3 mb-6">
-          <div className="h-4 bg-gray-300 rounded"></div>
-          <div className="h-4 bg-gray-300 rounded"></div>
-          <div className="h-4 w-3/4 bg-gray-300 rounded"></div>
-        </div>
-
-        {/* Section */}
-        <div className="h-6 w-1/3 bg-gray-300 rounded mb-4"></div>
-
-        <div className="space-y-3 mb-6">
-          <div className="h-4 bg-gray-300 rounded"></div>
-          <div className="h-4 bg-gray-300 rounded"></div>
-        </div>
-
-        {/* Section */}
-        <div className="h-6 w-1/3 bg-gray-300 rounded mb-4"></div>
-
-        <div className="space-y-3">
-          <div className="h-4 bg-gray-300 rounded"></div>
-          <div className="h-4 w-2/3 bg-gray-300 rounded"></div>
-        </div>
-
-      </div>
-    </div>
+    <Box sx={{ minHeight: "100vh", bgcolor: "background.default", py: 8, px: 2 }}>
+      <Container maxWidth="md">
+        <Paper elevation={4} sx={{ p: { xs: 3, md: 5 }, borderRadius: 4 }}>
+          <Stack spacing={3}>
+            <Skeleton variant="rounded" width="60%" height={40} />
+            <Stack spacing={2}>
+              <Skeleton variant="text" width="100%" />
+              <Skeleton variant="text" width="100%" />
+              <Skeleton variant="text" width="75%" />
+            </Stack>
+            <Skeleton variant="rounded" width="35%" height={32} />
+            <Stack spacing={2}>
+              <Skeleton variant="text" width="90%" />
+              <Skeleton variant="text" width="90%" />
+            </Stack>
+            <Skeleton variant="rounded" width="35%" height={32} />
+            <Stack spacing={2}>
+              <Skeleton variant="text" width="90%" />
+              <Skeleton variant="text" width="65%" />
+            </Stack>
+          </Stack>
+        </Paper>
+      </Container>
+    </Box>
   );
 };
 

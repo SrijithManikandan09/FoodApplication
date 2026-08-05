@@ -1,4 +1,13 @@
 import { useState } from "react";
+import {
+  Box,
+  Button,
+  Container,
+  Grid,
+  Paper,
+  TextField,
+  Typography
+} from "@mui/material";
 
 const Contact = () => {
   const [name, setName] = useState("");
@@ -11,95 +20,77 @@ const Contact = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-orange-50 to-red-50 flex items-center justify-center px-4 py-10">
-      
-      <div className="w-full max-w-6xl bg-white rounded-2xl shadow-xl p-8 grid grid-cols-1 md:grid-cols-2 gap-10">
-        
-        {/* LEFT SIDE */}
-        <div className="space-y-5">
-          
-          <h1 className="text-3xl font-extrabold text-orange-600">
-            Contact Us 📞
-          </h1>
+    <Box sx={{ minHeight: "100vh", bgcolor: "background.default", py: 8, px: 2 }}>
+      <Container maxWidth="lg">
+        <Paper elevation={4} sx={{ p: { xs: 3, md: 5 }, borderRadius: 4 }}>
+          <Grid container spacing={4}>
+            <Grid item xs={12} md={6}>
+              <Box>
+                <Typography variant="h4" color="primary" gutterBottom>
+                  Contact Us 📞
+                </Typography>
+                <Typography variant="body1" color="text.secondary" paragraph>
+                  We'd love to hear from you! Whether you have a question, feedback, or suggestion, feel free to reach out.
+                </Typography>
+                <Box component="section" sx={{ mt: 3 }}>
+                  <Typography variant="subtitle1" color="secondary" fontWeight={700}>
+                    📍 Address
+                  </Typography>
+                  <Typography>Bangalore, Karnataka, India</Typography>
+                </Box>
+                <Box component="section" sx={{ mt: 2 }}>
+                  <Typography variant="subtitle1" color="secondary" fontWeight={700}>
+                    📧 Email
+                  </Typography>
+                  <Typography>support@foodify.com</Typography>
+                </Box>
+                <Box component="section" sx={{ mt: 2 }}>
+                  <Typography variant="subtitle1" color="secondary" fontWeight={700}>
+                    📞 Phone
+                  </Typography>
+                  <Typography>+91 77081 23582</Typography>
+                </Box>
+              </Box>
+            </Grid>
 
-          <p className="text-gray-600 leading-relaxed">
-            We'd love to hear from you! Whether you have a question,
-            feedback, or suggestion, feel free to reach out.
-          </p>
-
-          {/* Contact Details */}
-          <div className="space-y-4 text-gray-700">
-
-            <div>
-              <h2 className="font-semibold text-orange-500">📍 Address</h2>
-              <p>Bangalore, Karnataka, India</p>
-            </div>
-
-            <div>
-              <h2 className="font-semibold text-orange-500">📧 Email</h2>
-              <p>support@foodify.com</p>
-            </div>
-
-            <div>
-              <h2 className="font-semibold text-orange-500">📞 Phone</h2>
-              <p>+91 77081 23582</p>
-            </div>
-
-          </div>
-
-        </div>
-
-        {/* RIGHT SIDE (FORM) */}
-        <div className="space-y-4">
-
-          <h2 className="text-2xl font-bold text-gray-800">
-            ✉️ Send us a message
-          </h2>
-
-          <form onSubmit={handleSubmit} className="space-y-4">
-
-            <input
-              type="text"
-              placeholder="Your Name"
-              value={name}
-              onChange={(e) => setName(e.target.value)}
-              className="w-full border border-gray-300 px-4 py-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-400"
-            />
-
-            <input
-              type="email"
-              placeholder="Your Email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              className="w-full border border-gray-300 px-4 py-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-400"
-            />
-
-            <textarea
-              rows="5"
-              placeholder="Your Message"
-              value={message}
-              onChange={(e) => setMessage(e.target.value)}
-              className="w-full border border-gray-300 px-4 py-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-400"
-            ></textarea>
-
-            <button
-              type="submit"
-              className="w-full bg-gradient-to-r from-orange-500 to-red-500 text-white py-3 rounded-lg font-semibold shadow-md hover:scale-105 transition duration-300"
-            >
-              Send Message 🚀
-            </button>
-
-          </form>
-
-          <p className="text-sm text-gray-400 text-center">
-            We usually respond within 24 hours 😊
-          </p>
-
-        </div>
-
-      </div>
-
-    </div>
+            <Grid item xs={12} md={6}>
+              <Typography variant="h5" color="text.primary" fontWeight={700} gutterBottom>
+                ✉️ Send us a message
+              </Typography>
+              <Box component="form" onSubmit={handleSubmit} sx={{ display: "grid", gap: 2 }}>
+                <TextField
+                  label="Your Name"
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                  fullWidth
+                />
+                <TextField
+                  label="Your Email"
+                  type="email"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  fullWidth
+                />
+                <TextField
+                  label="Your Message"
+                  value={message}
+                  onChange={(e) => setMessage(e.target.value)}
+                  fullWidth
+                  multiline
+                  rows={5}
+                />
+                <Button type="submit" variant="contained" color="primary" size="large">
+                  Send Message 🚀
+                </Button>
+                <Typography variant="body2" color="text.secondary" align="center">
+                  We usually respond within 24 hours 😊
+                </Typography>
+              </Box>
+            </Grid>
+          </Grid>
+        </Paper>
+      </Container>
+    </Box>
   );
 };
 
